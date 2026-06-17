@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bug Report Tracker</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">QA Portfolio Project</p>
+      <h1>Bug Report Tracker</h1>
+      <p class="subtitle">Register, filter, update, and export bug reports using a simple QA workflow.</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>Add new bug</h2>
+      <form id="bug-form">
+        <div class="grid">
+          <label>
+            Title
+            <input id="title" type="text" placeholder="Example: Main menu freezes" required />
+          </label>
+
+          <label>
+            Category
+            <select id="category">
+              <option>UI</option>
+              <option>Gameplay</option>
+              <option>Audio</option>
+              <option>Performance</option>
+              <option>Localization</option>
+              <option>Save System</option>
+              <option>Other</option>
+            </select>
+          </label>
+
+          <label>
+            Severity
+            <select id="severity">
+              <option>Critical</option>
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+
+          <label>
+            Priority
+            <select id="priority">
+              <option>High</option>
+              <option selected>Medium</option>
+              <option>Low</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          Steps to reproduce
+          <textarea id="steps" rows="4" placeholder="1. Launch the game&#10;2. Open Options&#10;3. Switch tabs quickly" required></textarea>
+        </label>
+
+        <div class="grid">
+          <label>
+            Expected result
+            <textarea id="expected" rows="3" placeholder="What should happen?" required></textarea>
+          </label>
+          <label>
+            Actual result
+            <textarea id="actual" rows="3" placeholder="What actually happens?" required></textarea>
+          </label>
+        </div>
+
+        <button type="submit">Add bug</button>
+      </form>
+    </section>
+
+    <section class="toolbar card">
+      <div>
+        <label>
+          Filter by status
+          <select id="status-filter">
+            <option value="All">All</option>
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Fixed">Fixed</option>
+            <option value="Retest">Retest</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </label>
+      </div>
+      <div>
+        <label>
+          Filter by severity
+          <select id="severity-filter">
+            <option value="All">All</option>
+            <option value="Critical">Critical</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+      </div>
+      <button id="export-json" type="button">Export JSON</button>
+      <button id="clear-all" class="danger" type="button">Clear all</button>
+    </section>
+
+    <section class="card">
+      <h2>Bug list</h2>
+      <p id="summary" class="summary"></p>
+      <div id="bug-list" class="bug-list"></div>
+    </section>
+  </main>
+
+  <template id="bug-template">
+    <article class="bug-card">
+      <div class="bug-header">
+        <div>
+          <h3></h3>
+          <p class="bug-id"></p>
+        </div>
+        <span class="badge"></span>
+      </div>
+
+      <div class="meta"></div>
+
+      <details>
+        <summary>Steps, expected and actual results</summary>
+        <div class="details-content"></div>
+      </details>
+
+      <div class="actions">
+        <select class="status-select">
+          <option>Open</option>
+          <option>In Progress</option>
+          <option>Fixed</option>
+          <option>Retest</option>
+          <option>Closed</option>
+        </select>
+        <button class="delete-button danger" type="button">Delete</button>
+      </div>
+    </article>
+  </template>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

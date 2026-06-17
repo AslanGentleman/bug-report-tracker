@@ -1,0 +1,24 @@
+[
+  {
+    "id": "BUG-001",
+    "title": "Game freezes after opening Options from Main Menu",
+    "category": "UI",
+    "severity": "High",
+    "priority": "High",
+    "status": "Open",
+    "steps": "1. Launch the game\n2. Open Options\n3. Switch between Video and Audio tabs quickly",
+    "expected": "Options tabs should switch normally.",
+    "actual": "The game freezes and the player cannot return to the Main Menu."
+  },
+  {
+    "id": "BUG-002",
+    "title": "Portuguese text overlaps Equip button in Inventory",
+    "category": "Localization",
+    "severity": "Low",
+    "priority": "Medium",
+    "status": "Open",
+    "steps": "1. Change language to Portuguese-Brazil\n2. Open Inventory\n3. Select a long item description",
+    "expected": "Text should wrap correctly without overlapping UI.",
+    "actual": "The final line overlaps the Equip button."
+  }
+]
